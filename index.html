@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alashouse Inspired Landing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-3h2upkZ3tnxuxMxDPZWS9Vyuk3F7S3w7Dnk3a1JpNggCBrum1+qsSVqS+8CA0nVddOZXS6jttuPAHyBs+K6TfQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg-dark: #121212;
+      --accent: #29655f;
+      --muted: #f4f1eb;
+      --card-radius: 18px;
+      --shadow: 0 8px 28px rgba(0,0,0,0.15);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #f5f5f5;
+      background: #0f1115;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { margin: 0; font-weight: 600; }
+    .section {
+      padding: 72px 5vw;
+    }
+    .section-title {
+      color: #f5f5f5;
+      margin-bottom: 28px;
+      font-size: 28px;
+      letter-spacing: 0.4px;
+    }
+    .hero {
+      background: var(--bg-dark);
+      padding: 64px 5vw 56px;
+      display: flex;
+      gap: 48px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .brand {
+      flex: 1 1 360px;
+    }
+    .brand h1 {
+      font-size: 38px;
+      letter-spacing: 0.3px;
+    }
+    .brand p { color: #d3d3d3; max-width: 520px; }
+    .opening {
+      margin-top: 20px;
+      font-weight: 500;
+    }
+    .address { color: #b8b8b8; max-width: 520px; margin-top: 6px; }
+    .copyright { color: #7d7d7d; margin-top: 16px; font-size: 13px; }
+
+    .newsletter {
+      flex: 1 1 360px;
+      background: #1f1f1f;
+      border-radius: var(--card-radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      color: #d5d5d5;
+    }
+    .newsletter h3 { margin-bottom: 8px; font-size: 20px; }
+    .newsletter p { margin-top: 0; color: #b7b7b7; }
+    .input-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .input-row input[type="email"] {
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #2f2f2f;
+      background: #111;
+      color: #f5f5f5;
+      font-size: 15px;
+    }
+    .input-row button {
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #f5f5f5;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-row button:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+    .checkbox { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; }
+    .socials { margin-top: 20px; display: flex; gap: 12px; font-size: 20px; color: #f0f0f0; }
+
+    .card-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #1d1f24;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+      color: #eaeaea;
+      min-height: 320px;
+    }
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body { padding: 16px; }
+    .tag { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); font-size: 13px; margin-bottom: 8px; }
+    .card h3 { font-size: 18px; margin-bottom: 6px; }
+    .card .meta { color: #b2b2b2; font-size: 14px; }
+    .card .time { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: #c9c9c9; font-weight: 500; }
+
+    .menu-card, .space-card {
+      position: relative;
+      color: #fff;
+      overflow: hidden;
+      min-height: 240px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .menu-card::before,
+    .space-card::before,
+    .hero-image::before,
+    .visit-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.05) 20%, rgba(0,0,0,0.75));
+    }
+    .menu-card .label,
+    .space-card .label {
+      position: relative;
+      padding: 18px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .menu-grid, .space-grid, .visit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .schedule {
+      background: var(--accent);
+      color: #f4f4f4;
+      border-radius: 22px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+    }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      text-align: center;
+      margin-top: 28px;
+    }
+    .schedule-cell { padding: 16px; border: 1px solid rgba(255,255,255,0.3); border-radius: 14px; }
+    .schedule-cell h3 { font-size: 32px; }
+
+    .service-package {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #1b1e23;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      gap: 0;
+    }
+    .service-package img { width: 100%; height: 100%; object-fit: cover; }
+    .package-details { padding: 28px; color: #f0f0f0; }
+    .package-details h3 { margin-bottom: 12px; }
+    .package-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .package-table th, .package-table td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 14px;
+    }
+    .package-table th { color: #c6f3e7; }
+
+    .hero-image {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 380px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-content { position: relative; padding: 32px; background: linear-gradient(120deg, rgba(0,0,0,0.65), rgba(0,0,0,0.25)); }
+    .hero-content p { color: #e4e4e4; }
+
+    .visit-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 260px;
+      color: #fff;
+      display: flex;
+      align-items: flex-end;
+      box-shadow: var(--shadow);
+    }
+    .visit-card .body { position: relative; padding: 16px; }
+    .visit-card h4 { margin-bottom: 8px; }
+    .visit-card p { margin: 0; color: #e5e5e5; font-size: 14px; }
+
+    @media (max-width: 960px) {
+      .service-package, .hero-image { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+    }
+    @media (max-width: 640px) {
+      .section { padding: 48px 5vw; }
+      .hero { padding: 44px 5vw; }
+      .brand h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">
+      <h1>alashouse</h1>
+      <p>More than just a coffee shop. Our house is a destination where every moment is cherished.</p>
+      <div class="opening">Opening Hour 9AM - 1AM</div>
+      <div class="address">Gedong Tataa No. 5, Jl. Raya Ngaglik, Ponorogo Kidul, Kec. Ponorogo, Kabupaten Ponorogo, Jawa Timur 63411</div>
+      <div class="copyright">©2024 PT. Alashouse Indonesia. All rights reserved.</div>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="newsletter">
+      <h3>Join our mailing list</h3>
+      <p>Get event updates, seasonal menus, and special perks straight to your inbox.</p>
+      <div class="input-row">
+        <input type="email" placeholder="Email *">
+        <button type="button">Subscribe</button>
+      </div>
+      <label class="checkbox">
+        <input type="checkbox" checked> I want to subscribe to your mailing list.
+      </label>
+    </div>
+  </header>
+
+  <section class="section" id="events">
+    <h2 class="section-title">Upcoming Event</h2>
+    <div class="card-row">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80" alt="Live music poster">
+        <div class="card-body">
+          <span class="tag">URBAN ECHOES</span>
+          <h3>Live Sessions</h3>
+          <div class="meta">Fri, 12 Jun 24 · Rooftop</div>
+          <div class="time"><i class="fa-regular fa-clock"></i> 08:00 PM</div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1464375117522-1311d6a5b81f?auto=format&fit=crop&w=900&q=80" alt="Electronic event">
+        <div class="card-body">
+          <span class="tag">OSCURA ENIGMA</span>
+          <h3>Electronic Night</h3>
+          <div class="meta">Sat, 15 Jun 24 · Indoor Lounge</div>
+          <div class="time"><i class="fa-regular fa-clock"></i> 09:00 PM</div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=900&q=80" alt="Outdoor cinema">
+        <div class="card-body">
+          <span class="tag">Crystal Cadence</span>
+          <h3>Outdoor Cinema</h3>
+          <div class="meta">Sun, 23 Jun 24 · Patio Garden</div>
+          <div class="time"><i class="fa-regular fa-clock"></i> 07:30 PM</div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=80" alt="Art showcase">
+        <div class="card-body">
+          <span class="tag">Void Reverie</span>
+          <h3>Art Showcase</h3>
+          <div class="meta">Fri, 28 Jun 24 · Gallery</div>
+          <div class="time"><i class="fa-regular fa-clock"></i> 05:00 PM</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="menus">
+    <h2 class="section-title">Our Menus</h2>
+    <div class="menu-grid">
+      <div class="card menu-card" style="background:url('https://images.unsplash.com/photo-1527169402691-feff5539e52c?auto=format&fit=crop&w=1200&q=80') center/cover;">
+        <div class="label">Alas Drinks</div>
+      </div>
+      <div class="card menu-card" style="background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80') center/cover;">
+        <div class="label">Alas Foods</div>
+      </div>
+      <div class="card menu-card" style="background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80') center/cover;">
+        <div class="label">After Six</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="space">
+    <h2 class="section-title">Our Space</h2>
+    <div class="space-grid">
+      <div class="card space-card" style="background:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80') center/cover;">
+        <div class="label">Indoor Area · Seats up to 16</div>
+      </div>
+      <div class="card space-card" style="background:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80') center/cover;">
+        <div class="label">Garden Area · Seats up to 36</div>
+      </div>
+      <div class="card space-card" style="background:url('https://images.unsplash.com/photo-1529429617124-aee0a2e5008c?auto=format&fit=crop&w=1200&q=80') center/cover;">
+        <div class="label">Outdoor Area · Seats up to 100</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="schedule">
+    <div class="schedule">
+      <h2 class="section-title" style="margin-bottom: 0;">Weekly Schedule</h2>
+      <div class="schedule-grid">
+        <div class="schedule-cell">
+          <h3>Mon</h3>
+          <div>Malacca</div>
+          <small>Live Music</small>
+        </div>
+        <div class="schedule-cell">
+          <h3>Thu</h3>
+          <div>Malacca</div>
+          <small>Live Music</small>
+        </div>
+        <div class="schedule-cell">
+          <h3>Fri</h3>
+          <div>DJ Sets</div>
+          <small>Upbeat Grooves</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <h2 class="section-title">Event Service Package</h2>
+    <div class="service-package">
+      <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80" alt="Event cart">
+      <div class="package-details">
+        <h3>Starless Espresso Cart</h3>
+        <p>Bring the full Alas experience to your special day. Choose a package, set your menu, and our baristas will handle the rest.</p>
+        <table class="package-table">
+          <tr>
+            <th>Package</th>
+            <th>Baristas</th>
+            <th>Drinks</th>
+            <th>Capacity</th>
+            <th>Price</th>
+          </tr>
+          <tr>
+            <td>Starless A</td>
+            <td>2</td>
+            <td>2</td>
+            <td>70</td>
+            <td>1.700.000</td>
+          </tr>
+          <tr>
+            <td>Starless B</td>
+            <td>2</td>
+            <td>2</td>
+            <td>120</td>
+            <td>2.600.000</td>
+          </tr>
+          <tr>
+            <td>Starless C</td>
+            <td>2</td>
+            <td>2</td>
+            <td>170</td>
+            <td>2.980.000</td>
+          </tr>
+          <tr>
+            <td>Starless D</td>
+            <td>2</td>
+            <td>2</td>
+            <td>220</td>
+            <td>3.290.000</td>
+          </tr>
+        </table>
+        <p style="margin-top:14px; color:#cce6df;">For bookings contact: <strong>@alashouse</strong> · alashouse@gmail.com · 0878-1025-0952</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="house">
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="Art visuals">
+      <div class="hero-content">
+        <h2>House of Archive</h2>
+        <p>Welcome to House of Archives, where our production division establishes itself as the meticulously curated anchor for every local creative community. We co-create experiences that cherish artistry and human connection.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visit">
+    <h2 class="section-title">Visit to</h2>
+    <div class="visit-grid">
+      <article class="visit-card" style="background:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80') center/cover;">
+        <div class="body">
+          <h4>FOXÉ</h4>
+          <p>Design-forward interior shop for modern dwellings.</p>
+        </div>
+      </article>
+      <article class="visit-card" style="background:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=80') center/cover;">
+        <div class="body">
+          <h4>Cenopy Studio</h4>
+          <p>Rainforest inspired co-working with curated retail.</p>
+        </div>
+      </article>
+      <article class="visit-card" style="background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80') center/cover;">
+        <div class="body">
+          <h4>Locus</h4>
+          <p>Coffee laboratory featuring rotating guest roasters.</p>
+        </div>
+      </article>
+      <article class="visit-card" style="background:url('https://images.unsplash.com/photo-1503342394128-c104d54dba01?auto=format&fit=crop&w=1200&q=80') center/cover;">
+        <div class="body">
+          <h4>Sun Flow</h4>
+          <p>Curated streetwear and lifestyle pop-ups all month long.</p>
+        </div>
+      </article>
+      <article class="visit-card" style="background:url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1200&q=80') center/cover;">
+        <div class="body">
+          <h4>Photo Booth</h4>
+          <p>Immortalize your visit with custom frames and prints.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</body>
+</html>
